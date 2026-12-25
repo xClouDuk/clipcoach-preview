@@ -659,14 +659,63 @@
   };
 
   if (cfg && (cfg.demoVideoUrl || "").trim() && reelVideo) {
+    const VIDEO_CHAPTERS = [
+      { start: 0.0, end: 3.5, label: "01 · Drop a clip & run local analysis" },
+      { start: 3.5, end: 10.0, label: "02 · Frame-anchored evidence & honest unknowns" },
+      { start: 10.0, end: 13.2, label: "03 · Track habits & grounded practice drills" },
+      { start: 13.2, end: 16.5, label: "04 · Compare sessions & models side by side" }
+    ];
+
+    reelCard?.classList.add("is-video-mode");
     reelVideo.src = cfg.demoVideoUrl.trim();
     reelVideo.hidden = false;
     if (reelFrameBtn) reelFrameBtn.hidden = true;
     if (reelCapBar) reelCapBar.hidden = true;
-    if (reelStepsWrap) reelStepsWrap.hidden = true;
+    if (reelStepsWrap) reelStepsWrap.hidden = false;
     const reelBadge = reelCard?.querySelector(".reel-meta .badge");
     if (reelBadge) reelBadge.textContent = "LIVE APP DEMO · 16s LOOP";
-    if (reelLabel) reelLabel.textContent = "Recorded directly from ClipCoach v3.0 — Workspace, Evidence Viewer, Habits & Compare";
+
+    const syncVideoChapters = () => {
+      const t = reelVideo.currentTime || 0;
+      let activeIdx = 0;
+      for (let i = 0; i < VIDEO_CHAPTERS.length; i++) {
+        if (t >= VIDEO_CHAPTERS[i].start) activeIdx = i;
+      }
+      if (reelLabel) reelLabel.textContent = VIDEO_CHAPTERS[activeIdx].label;
+      reelStepBtns.forEach((b, i) => {
+        const ch = VIDEO_CHAPTERS[i];
+        const active = i === activeIdx;
+        b.classList.toggle("is-active", active);
+        if (active) b.setAttribute("aria-current", "step");
+        else b.removeAttribute("aria-current");
+        let p = 0;
+        if (i < activeIdx) p = 1;
+        else if (active && ch) {
+          p = Math.min(1, Math.max(0, (t - ch.start) / Math.max(0.1, ch.end - ch.start)));
+        }
+        const fill = b.querySelector(".reel-step-fill");
+        if (fill) fill.style.setProperty("--chapter-p", p.toFixed(3));
+      });
+    };
+
+    reelStepBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.dataset.reelStep || 0);
+        const ch = VIDEO_CHAPTERS[idx];
+        if (!ch) return;
+        reelVideo.currentTime = ch.start + 0.05;
+        syncVideoChapters();
+        if (!reelUserPaused && !isMotionReduced()) {
+          reelVideo.play().catch(() => {});
+        }
+      });
+    });
+
+    reelVideo.addEventListener("timeupdate", syncVideoChapters);
+    reelVideo.addEventListener("seeked", syncVideoChapters);
+    reelVideo.addEventListener("loadedmetadata", syncVideoChapters);
+    syncVideoChapters();
+
     if (reelToggle) {
       reelToggle.hidden = false;
       reelToggle.addEventListener("click", () => {
