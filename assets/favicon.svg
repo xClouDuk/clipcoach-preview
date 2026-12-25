@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="cc-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F27EB2"/>
+      <stop offset="50%" stop-color="#A39ECD"/>
+      <stop offset="100%" stop-color="#55BEE8"/>
+    </linearGradient>
+  </defs>
+  <rect x="12" y="12" width="232" height="232" rx="56" fill="#12161D" stroke="rgba(255,255,255,0.18)" stroke-width="6"/>
+  <circle cx="128" cy="128" r="68" fill="none" stroke="url(#cc-grad)" stroke-width="18"/>
+  <polygon points="103,86 103,170 177,128" fill="url(#cc-grad)"/>
+</svg>

@@ -1,0 +1,6 @@
+# Temporary friend-preview mode (keeps site unlisted from search engines).
+# At public launch, change "Disallow: /" to "Allow: /" and uncomment Sitemap.
+User-agent: *
+Disallow: /
+
+# Sitemap: https://clipcoach.app/sitemap.xml

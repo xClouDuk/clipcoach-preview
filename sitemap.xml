@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <!-- Replace https://clipcoach.app/ with your final GitHub Pages or custom domain URL -->
+  <url>
+    <loc>https://clipcoach.app/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://clipcoach.app/privacy.html</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://clipcoach.app/terms.html</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+</urlset>

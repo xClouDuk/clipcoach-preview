@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <!-- Temporary friend-preview mode: remove at public launch -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>ClipCoach v3.0 — Gameplay Coaching Backed by Frames</title>
+  <meta name="description" content="Drag in a Valorant, CS2, LoL, or Dota 2 clip. Get timestamped, evidence-first AI coaching on your own GPU — zero subscriptions, zero game injection, zero forced uploads.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ClipCoach v3.0 — Gameplay Coaching Backed by Frames">
+  <meta property="og:description" content="Local-first AI &amp; offline heuristics on your own GPU for Valorant, CS2, League of Legends, and Dota 2. Zero injection, zero subscriptions.">
+  <meta property="og:image" content="assets/og-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ClipCoach v3.0 — Gameplay Coaching Backed by Frames">
+  <meta name="twitter:description" content="Every coaching claim anchored to exact timestamps and frames — or explicitly marked unknown.">
+  <meta name="twitter:image" content="assets/og-card.png">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="styles.css?v=3.0.3">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "ClipCoach",
+    "operatingSystem": "Windows 10, Windows 11",
+    "applicationCategory": "GameApplication",
+    "softwareVersion": "3.0.0",
+    "description": "Local-first, evidence-first Windows desktop gameplay coaching for Valorant, CS2, League of Legends, and Dota 2.",
+    "offers": [
+      { "@type": "Offer", "name": "Free Core", "price": "0", "priceCurrency": "GBP" },
+      { "@type": "Offer", "name": "Game Pack", "price": "9", "priceCurrency": "GBP" },
+      { "@type": "Offer", "name": "Lifetime Pro", "price": "29", "priceCurrency": "GBP" }
+    ]
+  }
+  </script>
+  <script src="site-config.js?v=3.0.3" defer></script>
+  <script src="mesh-bg.js?v=3.0.3" defer></script>
+  <script src="app.js?v=3.0.3" defer></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+
+  <!-- Interactive Thpace-style low-poly mesh & ambient Liquid Glass glow orbs (decorative) -->
+  <div class="ambient-layer" aria-hidden="true">
+    <canvas id="mesh-canvas" class="mesh-canvas"></canvas>
+    <div class="orb orb-pink"></div>
+    <div class="orb orb-blue"></div>
+    <div class="orb orb-mid"></div>
+  </div>
+
+  <!-- Sticky Liquid Glass Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-group">
+        <a href="./" class="brand" aria-label="ClipCoach home">
+          <img src="assets/logo.svg" alt="" width="30" height="30" class="brand-logo">
+          <span class="brand-name">ClipCoach</span>
+          <span class="brand-accent-bar" aria-hidden="true"></span>
+        </a>
+        <button type="button" class="version-pill mono changelog-trigger" aria-label="View v3.0.0 changelog">v3.0</button>
+      </div>
+
+      <nav class="primary-nav" aria-label="Primary">
+        <ul>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#gpu-fit">GPU Fit</a></li>
+          <li><a href="#evidence">Evidence-First</a></li>
+          <li><a href="#privacy">Anti-Cheat</a></li>
+          <li><a href="#gallery">Screenshots</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <span class="status-pill header-pill">
+          <span class="status-dot dot-ok" aria-hidden="true"></span>
+          <span>Local-First · Windows</span>
+        </span>
+        <a href="#pricing" class="btn-primary btn-sm">Download</a>
+        <button
+          type="button"
+          class="btn-glass menu-toggle"
+          id="menu-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+          aria-label="Open navigation menu"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <nav id="mobile-nav" class="mobile-nav glass-surface-elevated" aria-label="Mobile" hidden>
+      <ul>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#gpu-fit">GPU Fit</a></li>
+        <li><a href="#evidence">Evidence-First</a></li>
+        <li><a href="#privacy">Anti-Cheat</a></li>
+        <li><a href="#gallery">Screenshots</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </nav>
+    <div class="scroll-progress" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <!-- Hero -->
+    <section class="hero container">
+      <div class="hero-copy">
+        <p class="eyebrow status-pill">
+          <span class="status-dot dot-ok" aria-hidden="true"></span>
+          <span>LOCAL-FIRST · BRING-YOUR-OWN-MODEL · ZERO GAME INJECTION</span>
+        </p>
+
+        <h1>Gameplay coaching backed by frames. <span class="gradient-text">Not guesswork.</span></h1>
+
+        <p class="hero-lead">
+          Drop any Valorant, CS2, League of Legends, or Dota 2 clip into ClipCoach v3.0. Get crisp, timestamped verdicts running on <em>your</em> GPU — anchored to real frames, stereo audio cues, and HUD diffs, or honestly marked <code>unknown</code> when evidence is missing.
+        </p>
+
+        <div class="hero-cta-row">
+          <a href="#pricing" class="btn-primary">
+            <span>Download for Windows</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"></path>
+              <path d="m13 6 6 6-6 6"></path>
+            </svg>
+          </a>
+          <a href="#gallery" class="btn-glass">Inspect Live v3.0 UI</a>
+        </div>
+
+        <ul class="trust-strip">
+          <li>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="4" y="4" width="16" height="16" rx="3"></rect>
+              <path d="M9 12h6"></path>
+              <path d="M12 9v6"></path>
+            </svg>
+            <span>Runs on your GPU (no credits)</span>
+          </li>
+          <li>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3 4 7v5c0 5 3.5 8.5 8 9 4.5-.5 8-4 8-9V7l-8-4Z"></path>
+              <path d="m9 12 2 2 4-4"></path>
+            </svg>
+            <span>Zero injection (Vanguard &amp; VAC safe)</span>
+          </li>
+          <li>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="m5 5 14 14"></path>
+            </svg>
+            <span>No account or subscription</span>
+          </li>
+          <li>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="5" y="11" width="14" height="10" rx="2"></rect>
+              <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+            </svg>
+            <span>Opt-in BYO cloud (DPAPI encrypted)</span>
+          </li>
+        </ul>
+      </div>
+
+      <figure class="hero-visual glass-card glow-border">
+        <div class="window-chrome" aria-hidden="true">
+          <span class="chrome-dot"></span>
+          <span class="chrome-dot"></span>
+          <span class="chrome-dot"></span>
+          <span class="chrome-title">ClipCoach v3.0 — Evidence Viewer</span>
+        </div>
+        <div class="hero-wave-bar" aria-hidden="true"></div>
+        <button
+          type="button"
+          class="shot-trigger"
+          data-lightbox-src="assets/v3-ai-report.png?v=3.0.2"
+          data-lightbox-title="ClipCoach v3.0 Resizable Evidence Viewer"
+          data-lightbox-caption="ClipCoach v3.0 Resizable Evidence Viewer (Compact / Large / Theater) with built-in Clip Editor, Offline Self-Coaching Notes, Telestrator, Auto Pins & Ask Coach."
+        >
+          <picture>
+            <source srcset="assets/v3-ai-report.webp?v=3.0.2" type="image/webp">
+            <img
+              src="assets/v3-ai-report.png?v=3.0.2"
+              alt="ClipCoach v3.0 Evidence Viewer with Compact, Large, and Theater sizing, built-in clip editor, self-coaching notes, timeline markers, and export tools"
+              width="1280"
+              height="800"
+              fetchpriority="high"
+            >
+          </picture>
+          <span class="zoom-hint" aria-hidden="true">Expand view</span>
+        </button>
+        <figcaption class="hero-caption">
+          <span class="mono">00:12.0–00:18.0</span>
+          <span class="badge badge-backed">backed</span>
+          <span class="badge badge-frame mono">frame-0001</span>
+          <span class="badge badge-unknown">unknown</span>
+          <span class="caption-note">Click screenshot to inspect full size</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- Supported Games Strip (interactive expandable presets) -->
+    <section class="container games-section" aria-label="Supported games">
+      <div class="glass-card games-strip">
+        <div class="games-header">
+          <p class="games-label">Built with versioned presets for</p>
+          <p class="games-hint">Click any preset to inspect HUD ROIs &amp; coaching tracks</p>
+        </div>
+
+        <div class="preset-grid">
+          <button type="button" class="preset-btn" data-preset="valorant" aria-expanded="false" aria-controls="preset-detail">
+            <span class="preset-btn-copy">
+              <strong>Valorant</strong>
+              <span>HUD ROIs · smoke &amp; trade rubrics</span>
+            </span>
+            <svg class="preset-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+
+          <button type="button" class="preset-btn" data-preset="cs2" aria-expanded="false" aria-controls="preset-detail">
+            <span class="preset-btn-copy">
+              <strong>Counter-Strike 2</strong>
+              <span>VAC-safe <code>.dem</code> timeline adapter</span>
+            </span>
+            <svg class="preset-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+
+          <button type="button" class="preset-btn" data-preset="lol" aria-expanded="false" aria-controls="preset-detail">
+            <span class="preset-btn-copy">
+              <strong>League of Legends</strong>
+              <span>Opt-in BYO Riot API context</span>
+            </span>
+            <svg class="preset-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+
+          <button type="button" class="preset-btn" data-preset="dota2" aria-expanded="false" aria-controls="preset-detail">
+            <span class="preset-btn-copy">
+              <strong>Dota 2</strong>
+              <span>Teamfight &amp; economy rubrics</span>
+            </span>
+            <svg class="preset-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+
+          <button type="button" class="preset-btn" data-preset="custom" aria-expanded="false" aria-controls="preset-detail">
+            <span class="preset-btn-copy">
+              <strong>Custom Packs</strong>
+              <span>Import &amp; share rubric packs</span>
+            </span>
+            <svg class="preset-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+        </div>
+
+        <div id="preset-detail" class="preset-detail" hidden>
+          <div class="preset-detail-head">
+            <div class="preset-detail-heading">
+              <p id="preset-detail-title" class="preset-detail-title"></p>
+              <span id="preset-detail-meta" class="badge badge-frame mono"></span>
+            </div>
+            <button type="button" class="btn-glass btn-xs" id="preset-detail-close">Close</button>
+          </div>
+
+          <div class="preset-detail-grid">
+            <div class="preset-detail-col">
+              <p class="preset-subhead">HUD OCR Regions</p>
+              <ul id="preset-detail-hud" class="pill-tags mono"></ul>
+            </div>
+            <div class="preset-detail-col">
+              <p class="preset-subhead">Coaching Tracks</p>
+              <ul id="preset-detail-tracks" class="check-list"></ul>
+            </div>
+            <div class="preset-detail-col">
+              <p class="preset-subhead">Adapters &amp; Audio Cues</p>
+              <p id="preset-detail-extra" class="muted preset-extra"></p>
+              <ul id="preset-detail-audio" class="pill-tags mono"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- v3.0 Coaching Pillars Tabs -->
+    <section id="features" class="section container">
+      <div class="section-heading">
+        <p class="section-kicker">Core Architecture</p>
+        <h2>Built for real improvement. <span class="gradient-text">Not generic AI fluff.</span></h2>
+        <p>Switch between the four core pillars that separate ClipCoach v3.0 from cloud SaaS wrappers.</p>
+      </div>
+
+      <div class="tour-tabs" role="tablist" aria-label="Coaching pillars">
+        <button type="button" class="tour-tab" role="tab" id="tab-perception" aria-selected="true" aria-controls="panel-perception">Two-Pass AI &amp; CV</button>
+        <button type="button" class="tour-tab" role="tab" id="tab-vod" aria-selected="false" aria-controls="panel-vod" tabindex="-1">Pro VOD Deck</button>
+        <button type="button" class="tour-tab" role="tab" id="tab-workbench" aria-selected="false" aria-controls="panel-workbench" tabindex="-1">Offline Workbench</button>
+        <button type="button" class="tour-tab" role="tab" id="tab-mastery" aria-selected="false" aria-controls="panel-mastery" tabindex="-1">Habits &amp; Exports</button>
+      </div>
+
+      <div class="glass-card tour-stage glow-border">
+        <div role="tabpanel" id="panel-perception" aria-labelledby="tab-perception" class="pillar-panel">
+          <div class="bento-grid">
+            <article class="pillar-card">
+              <div class="feature-icon icon-pink" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="7"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                  <line x1="11" y1="8" x2="11" y2="14"></line>
+                  <line x1="8" y1="11" x2="14" y2="11"></line>
+                </svg>
+              </div>
+              <h3>Two-Pass Zoom-In</h3>
+              <p>Coarse scan finds pivotal fights; pass 2 pulls micro-bursts plus native-res minimap, crosshair, and HUD crops.</p>
+            </article>
+            <article class="pillar-card">
+              <div class="feature-icon icon-blue" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 12h3l2-6 4 12 3-8 2 4 2-2h4"></path>
+                </svg>
+              </div>
+              <h3>Stereo Audio &amp; HUD Diffs</h3>
+              <p>Pure-NumPy FFT panning catches footstep-like and gunshot-like bursts while RapidOCR tracks HP, ammo, and buy-phase resets with interactive ROI calibration.</p>
+            </article>
+            <article class="pillar-card">
+              <div class="feature-icon icon-ok" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 3v18h18"></path>
+                  <path d="m7 15 4-4 3 3 6-7"></path>
+                </svg>
+              </div>
+              <h3>Pure-CV Mechanics &amp; Heatmap</h3>
+              <p>Dense optical flow measures crosshair overshoot reversals, trade windows, TTFS cues, and minimap spatial isolation heatmaps with zero memory reads.</p>
+            </article>
+          </div>
+        </div>
+
+        <div role="tabpanel" id="panel-vod" aria-labelledby="tab-vod" class="pillar-panel" hidden>
+          <div class="bento-grid">
+            <article class="pillar-card">
+              <div class="feature-icon icon-pink" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                </svg>
+              </div>
+              <h3>Ask the Coach Follow-Up</h3>
+              <p>Ask about any timestamp and ClipCoach pulls fresh frames around that exact window while keeping strict <code>backed</code> / <code>unknown</code> honesty.</p>
+            </article>
+            <article class="pillar-card">
+              <div class="feature-icon icon-blue" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m12 20 7-7-3-3-7 7-1 4 4-1Z"></path>
+                  <path d="M16 4 20 8"></path>
+                </svg>
+              </div>
+              <h3>Telestrator &amp; Auto Pins</h3>
+              <p>Draw pen, arrow, and circle annotations over evidence frames, toggle auto HUD callout pins, and burn clean PNGs directly into HTML exports.</p>
+            </article>
+            <article class="pillar-card">
+              <div class="feature-icon icon-warn" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                  <polygon points="10,9 16,12 10,15"></polygon>
+                </svg>
+              </div>
+              <h3>Resizable Theater Viewer</h3>
+              <p>Switch <code>Compact | Large | Theater</code> (<code>F</code> hotkey) with up to 2400px ultrawide 64/36 split workbench, synced WinMM audio, and stereo waveform scrubbing.</p>
+            </article>
+          </div>
+        </div>
+
+        <div role="tabpanel" id="panel-workbench" aria-labelledby="tab-workbench" class="pillar-panel" hidden>
+          <div class="bento-grid">
+            <article class="pillar-card">
+              <div class="feature-icon icon-ok" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 20h9"></path>
+                  <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path>
+                </svg>
+              </div>
+              <h3>Self-Coaching Notes (<code>+ Write Note</code>)</h3>
+              <p>Write timestamped <code>USER NOTE</code> claims anchored to exact frames with preset game mistake tags — works 100% offline with zero AI and syncs into SQLite history &amp; trends.</p>
+            </article>
+            <article class="pillar-card">
+              <div class="feature-icon icon-pink" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="6" cy="6" r="3"></circle>
+                  <circle cx="6" cy="18" r="3"></circle>
+                  <line x1="20" y1="4" x2="8.12" y2="15.88"></line>
+                  <line x1="14.47" y1="14.48" x2="20" y2="20"></line>
+                  <line x1="8.12" y1="8.12" x2="12" y2="12"></line>
+                </svg>
+              </div>
+              <h3>Built-In Clip Editor</h3>
+              <p>Mark <code>[ In</code> / <code>] Out</code> ranges (hotkeys <code>[</code> &amp; <code>]</code>), adjust speed, aspect ratio, loop, and captions, and export fast <code>-c copy</code> cuts or LGPL <code>libopenh264</code> clips.</p>
+            </article>
+            <article class="pillar-card">
+              <div class="feature-icon icon-blue" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                </svg>
+              </div>
+              <h3>Strip Dead Time</h3>
+              <p>One-click <code>Strip Dead Time</code> (<code>action_only.mp4</code>) automatically removes idle or static downtime from long clips so every review and highlight stays tight.</p>
+            </article>
+          </div>
+        </div>
+
+        <div role="tabpanel" id="panel-mastery" aria-labelledby="tab-mastery" class="pillar-panel" hidden>
+          <div class="bento-grid">
+            <article class="pillar-card">
+              <div class="feature-icon icon-ok" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="7"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+              </div>
+              <h3>Memory, FTS5 Search &amp; Playlists</h3>
+              <p>Pin focus habits, run Before/After comparisons, track improvement milestones, search every report with SQLite FTS5, and organize clip playlists.</p>
+            </article>
+            <article class="pillar-card">
+              <div class="feature-icon icon-pink" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="6" y="2" width="12" height="20" rx="2"></rect>
+                  <polygon points="10,9 15,12 10,15"></polygon>
+                </svg>
+              </div>
+              <h3>Pro 9:16, Montages &amp; Discord Cards</h3>
+              <p>Render LGPL <code>libopenh264</code> vertical highlights with <code>gblur</code> + minimap PiP, build 16:9 / 9:16 playlist montages, and copy formatted coaching cards straight to Discord.</p>
+            </article>
+            <article class="pillar-card">
+              <div class="feature-icon icon-blue" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+              </div>
+              <h3>.clipcoach Bundles &amp; Offline Voice</h3>
+              <p>Share redacted self-contained review bundles with teammates at £0 hosting cost, or narrate reports offline with Windows SAPI voice recaps.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Honest GPU & Model Fit Estimator -->
+    <section id="gpu-fit" class="section container">
+      <div class="glass-card gpu-card glow-border spotlight-card">
+        <div class="gpu-controls">
+          <p class="section-kicker">Local Hardware Check</p>
+          <h2>Honest GPU &amp; Model Fit <span class="gradient-text">Estimator</span></h2>
+          <p class="muted">Slide to your GPU VRAM to see which local vision model runs comfortably before downloading anything.</p>
+          <div class="slider-wrap">
+            <label class="slider-label" for="vram-slider">
+              <span>Dedicated GPU VRAM</span>
+              <strong id="vram-value" class="mono gradient-text">12 GB</strong>
+            </label>
+            <input id="vram-slider" class="glow-slider" type="range" min="4" max="24" step="2" value="12">
+            <div class="slider-ticks mono" aria-hidden="true">
+              <span>4 GB</span>
+              <span>12 GB</span>
+              <span>24 GB</span>
+            </div>
+          </div>
+        </div>
+        <div class="gpu-result">
+          <span class="fit-badge" id="fit-badge">Comfortable</span>
+          <h3 id="fit-model">Gemma 4 12B QAT (4-bit)</h3>
+          <p id="fit-desc">Crisp tactical coaching, positive reinforcement, and tight timestamp anchoring on 12–16 GB cards (RTX 3080, 4070 Ti, 4080).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Evidence-First Anatomy -->
+    <section id="evidence" class="section container">
+      <div class="section-heading">
+        <p class="section-kicker">Evidence-First Contract</p>
+        <h2>If it isn’t in the frames, <span class="gradient-text">ClipCoach says so</span></h2>
+        <p>Every report passes strict schema validation before display. Claims without visible evidence are explicitly flagged <code>unknown</code> instead of hallucinated.</p>
+      </div>
+
+      <div class="glass-card anatomy-card spotlight-card">
+        <div class="anatomy-header">
+          <div>
+            <h3>Interactive Report Anatomy</h3>
+            <p class="muted">Example validated output from a Valorant smoke-push clip (<code>clip-1-audio-mistake.mp4</code>).</p>
+          </div>
+          <div class="filter-group" role="group" aria-label="Filter example claims">
+            <button type="button" class="btn-glass btn-sm filter-btn" data-claim-filter="all" aria-pressed="true">All (3)</button>
+            <button type="button" class="btn-glass btn-sm filter-btn" data-claim-filter="backed" aria-pressed="false">Backed (2)</button>
+            <button type="button" class="btn-glass btn-sm filter-btn" data-claim-filter="unknown" aria-pressed="false">Unknown (1)</button>
+          </div>
+        </div>
+
+        <div class="claim-list">
+          <article class="claim-item claim-good" data-claim-status="backed">
+            <header class="claim-meta">
+              <span class="claim-section text-ok">What you did well</span>
+              <span class="mono muted">00:05.0–00:08.0</span>
+              <span class="badge badge-backed">backed</span>
+              <span class="badge badge-frame mono">frame-0000</span>
+            </header>
+            <p>Clean head-level crosshair discipline and calm first-shot reaction before the smoke push.</p>
+          </article>
+
+          <article class="claim-item claim-backed" data-claim-status="backed">
+            <header class="claim-meta">
+              <span class="claim-section">What went wrong</span>
+              <span class="mono muted">00:12.0–00:18.0</span>
+              <span class="badge badge-backed">backed</span>
+              <span class="badge badge-frame mono">frame-0001</span>
+              <span class="badge badge-frame mono">frame-0002</span>
+            </header>
+            <p>Pushed forward through smoke without visible flash support or a nearby teammate positioned to trade.</p>
+          </article>
+
+          <article class="claim-item claim-unknown" data-claim-status="unknown">
+            <header class="claim-meta">
+              <span class="claim-section text-warn">Missing evidence</span>
+              <span class="mono muted">00:20.0–00:24.0</span>
+              <span class="badge badge-unknown">unknown</span>
+              <span class="badge badge-frame mono">frame-0003</span>
+            </header>
+            <p>Whether footsteps were audible prior to the push.</p>
+            <p class="missing-reason"><strong>Why unknown:</strong> Audio track was not enabled for this vision-only pass. Enable the stereo audio/Whisper plugin to inspect sound cues.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Anti-Cheat & Privacy -->
+    <section id="privacy" class="section container">
+      <div class="section-heading">
+        <p class="section-kicker">Trust &amp; Safety</p>
+        <h2>Anti-Cheat Safe. <span class="gradient-text">Private by Design.</span></h2>
+        <p>Your clips and API keys never leave your PC unless you explicitly opt in.</p>
+      </div>
+
+      <div class="trust-layout">
+        <div class="privacy-cards">
+          <article class="glass-card spotlight-card privacy-card">
+            <h3>Zero Injection Guarantee</h3>
+            <ul class="check-list">
+              <li>Never injects DLLs into Valorant, CS2, LoL, or Dota 2</li>
+              <li>Never uses OBS Game Capture or reads process memory</li>
+              <li>Optional Windows Graphics Capture (WGC) compositor-only ring buffer</li>
+              <li>Read-only Win32 foreground game guard auto-pauses queued jobs while playing</li>
+            </ul>
+          </article>
+
+          <article class="glass-card spotlight-card privacy-card">
+            <h3>Local-First Security Posture</h3>
+            <ul class="check-list">
+              <li>No user accounts, no telemetry, no hosted relay servers</li>
+              <li>Optional BYO cloud APIs require an explicit per-run upload disclosure modal</li>
+              <li>API keys encrypted with Windows DPAPI and scrubbed from logs, exports &amp; bundles</li>
+              <li>Offline RFC 8032 Ed25519 licence unlock &amp; signed opt-in auto-updater</li>
+            </ul>
+          </article>
+        </div>
+
+        <aside class="glass-card disclosure-mock glow-border" aria-label="Example cloud upload disclosure modal">
+          <header class="disclosure-head">
+            <span class="badge badge-cloud">BYO CLOUD · OPT-IN</span>
+            <span class="muted mono">Per-run disclosure</span>
+          </header>
+          <h3>Before anything uploads, you see the exact payload</h3>
+          <dl class="disclosure-grid mono">
+            <div>
+              <dt>Destination</dt>
+              <dd>api.openai.com</dd>
+            </div>
+            <div>
+              <dt>Model</dt>
+              <dd>gpt-4o-mini</dd>
+            </div>
+            <div>
+              <dt>Frames</dt>
+              <dd>16 frames · 960px max</dd>
+            </div>
+            <div>
+              <dt>Est. Payload</dt>
+              <dd>585 KB (~8,960 tokens)</dd>
+            </div>
+          </dl>
+          <p class="disclosure-foot">
+            <span class="status-dot dot-ok" aria-hidden="true"></span>
+            <span>API key protected by Windows DPAPI · No ClipCoach relay server</span>
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Live v3.0 Screenshots Gallery -->
+    <section id="gallery" class="section container">
+      <div class="section-heading">
+        <p class="section-kicker">Product Showcase</p>
+        <h2>Inside ClipCoach’s <span class="gradient-text">Liquid Glass UI</span></h2>
+        <p>Unedited screenshots from the Windows app — click any screen to inspect full size.</p>
+      </div>
+
+      <div class="glass-card reel-card glow-border">
+        <div class="reel-head">
+          <div class="reel-meta">
+            <span class="badge badge-pink mono">WORKFLOW REEL · 4 STEPS</span>
+            <span id="reel-step-label" class="muted">01 · Drop a clip, trim, and queue offline</span>
+          </div>
+          <button type="button" class="btn-glass btn-xs" id="reel-toggle">Pause reel</button>
+        </div>
+
+        <div class="reel-stage">
+          <video id="reel-video" class="reel-video" controls muted loop playsinline preload="metadata" poster="assets/v3-ai-report.png" width="1280" height="800" hidden>
+            Your browser does not support embedded video playback.
+          </video>
+
+          <button
+            type="button"
+            class="shot-trigger reel-frame-btn"
+            id="reel-frame-btn"
+            data-lightbox-src="assets/v3-main.png"
+            data-lightbox-title="01 · Drop &amp; Trim"
+            data-lightbox-caption="Drag in a clip, trim before queueing, and pick your game preset or focus note."
+          >
+            <img id="reel-img" class="reel-img" src="assets/v3-main.png" alt="ClipCoach workflow reel showing main drop zone and queue" width="1280" height="800" loading="lazy">
+            <span class="zoom-hint" aria-hidden="true">Expand view</span>
+          </button>
+
+          <div class="reel-caption-bar" id="reel-caption-bar">
+            <strong id="reel-caption-title">Drop &amp; Trim</strong>
+            <span id="reel-caption-text" class="muted">Drag in an .mp4 clip, optionally trim it, and launch local analysis in seconds.</span>
+          </div>
+        </div>
+
+        <div class="reel-steps" id="reel-steps" role="group" aria-label="Workflow reel steps">
+          <button type="button" class="reel-step is-active" data-reel-step="0" aria-current="step">
+            <span class="reel-step-num mono">01</span>
+            <span class="reel-step-name">Drop &amp; Trim</span>
+            <span class="reel-step-track" aria-hidden="true"><span class="reel-step-fill"></span></span>
+          </button>
+          <button type="button" class="reel-step" data-reel-step="1">
+            <span class="reel-step-num mono">02</span>
+            <span class="reel-step-name">Evidence &amp; Pins</span>
+            <span class="reel-step-track" aria-hidden="true"><span class="reel-step-fill"></span></span>
+          </button>
+          <button type="button" class="reel-step" data-reel-step="2">
+            <span class="reel-step-num mono">03</span>
+            <span class="reel-step-name">Habits &amp; Drills</span>
+            <span class="reel-step-track" aria-hidden="true"><span class="reel-step-fill"></span></span>
+          </button>
+          <button type="button" class="reel-step" data-reel-step="3">
+            <span class="reel-step-num mono">04</span>
+            <span class="reel-step-name">Compare &amp; Export</span>
+            <span class="reel-step-track" aria-hidden="true"><span class="reel-step-fill"></span></span>
+          </button>
+        </div>
+      </div>
+
+      <div class="gallery-grid">
+        <figure class="glass-card spotlight-card gallery-card">
+          <button
+            type="button"
+            class="shot-trigger"
+            data-lightbox-src="assets/v3-main.png?v=3.0.2"
+            data-lightbox-title="Main Queue &amp; Drop Zone"
+            data-lightbox-caption="Overhauled Liquid Glass mesh shell with drag-and-drop analysis, Open .clipcoach bundles, Pause Queue, and Upgrade · Pro pill."
+          >
+            <picture>
+              <source srcset="assets/v3-main.webp?v=3.0.2" type="image/webp">
+              <img src="assets/v3-main.png?v=3.0.2" alt="ClipCoach main drop zone and sequential queue screen with Liquid Glass mesh backdrop" width="1280" height="800" loading="lazy">
+            </picture>
+            <span class="zoom-hint" aria-hidden="true">Expand view</span>
+          </button>
+          <figcaption><strong>Main Queue &amp; Drop Zone</strong> · Liquid Glass Mesh UI, <code>.clipcoach</code> Open &amp; Pause Queue</figcaption>
+        </figure>
+
+        <figure class="glass-card spotlight-card gallery-card">
+          <button
+            type="button"
+            class="shot-trigger"
+            data-lightbox-src="assets/v3-history.png?v=3.0.2"
+            data-lightbox-title="History &amp; Habit Trends"
+            data-lightbox-caption="SQLite FTS5 search, Playlists, Before/After comparisons, grounded practice drills, and 16:9 / 9:16 Montage builders."
+          >
+            <picture>
+              <source srcset="assets/v3-history.webp?v=3.0.2" type="image/webp">
+              <img src="assets/v3-history.png?v=3.0.2" alt="ClipCoach history trends with FTS5 search, playlists, Before/After, and montage export buttons" width="1280" height="800" loading="lazy">
+            </picture>
+            <span class="zoom-hint" aria-hidden="true">Expand view</span>
+          </button>
+          <figcaption><strong>History &amp; Habit Trends</strong> · FTS5 Search, Playlists, Before/After &amp; Montages</figcaption>
+        </figure>
+
+        <figure class="glass-card spotlight-card gallery-card">
+          <button
+            type="button"
+            class="shot-trigger"
+            data-lightbox-src="assets/v3-compare.png?v=3.0.2"
+            data-lightbox-title="Side-by-Side Frame Compare"
+            data-lightbox-caption="Compare two clips frame by frame or run A/B 2-model local benchmarks side by side."
+          >
+            <picture>
+              <source srcset="assets/v3-compare.webp?v=3.0.2" type="image/webp">
+              <img src="assets/v3-compare.png?v=3.0.2" alt="ClipCoach side-by-side frame compare and A/B benchmark modal" width="1280" height="800" loading="lazy">
+            </picture>
+            <span class="zoom-hint" aria-hidden="true">Expand view</span>
+          </button>
+          <figcaption><strong>Side-by-Side Compare</strong> · Progress Delta &amp; A/B 2-Model Benchmarks</figcaption>
+        </figure>
+
+        <figure class="glass-card spotlight-card gallery-card">
+          <button
+            type="button"
+            class="shot-trigger"
+            data-lightbox-src="assets/v3-settings.png?v=3.0.2"
+            data-lightbox-title="Settings &amp; Providers"
+            data-lightbox-caption="Configure local endpoints, interactive HUD ROI calibration, GPU speed benchmarks, DPAPI keys, and WGC instant replay."
+          >
+            <picture>
+              <source srcset="assets/v3-settings.webp?v=3.0.2" type="image/webp">
+              <img src="assets/v3-settings.png?v=3.0.2" alt="ClipCoach settings overlay with providers, presets, HUD ROI calibration, and capture controls" width="1280" height="800" loading="lazy">
+            </picture>
+            <span class="zoom-hint" aria-hidden="true">Expand view</span>
+          </button>
+          <figcaption><strong>Settings &amp; Providers</strong> · HUD ROI Calibrator, GPU Benchmark &amp; WGC</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 60-Second Setup -->
+    <section id="setup" class="section container">
+      <div class="section-heading">
+        <p class="section-kicker">Quick Start</p>
+        <h2>Up and running in 60 seconds. <span class="gradient-text">No GPU required.</span></h2>
+        <p>Start analyzing clips immediately offline — only plug in local AI when you want deeper tactical coaching.</p>
+      </div>
+
+      <ol class="setup-grid">
+        <li class="glass-card spotlight-card setup-step">
+          <span class="setup-num mono gradient-text">01</span>
+          <h3>Install or Unzip</h3>
+          <p>Run <code data-installer-name>ClipCoach-Setup-3.0.0.exe</code> or extract the portable ZIP. Bundled LGPL FFmpeg is already inside.</p>
+        </li>
+        <li class="glass-card spotlight-card setup-step">
+          <span class="setup-num mono gradient-text">02</span>
+          <h3>Drop a Clip (Works Offline)</h3>
+          <p>Get OpenCV heuristics, stereo audio cues, the Self-Coaching Workbench (<code>+ Write Note</code>), and the built-in Clip Editor immediately — zero AI or GPU required.</p>
+        </li>
+        <li class="glass-card spotlight-card setup-step">
+          <span class="setup-num mono gradient-text">03</span>
+          <h3>Add Local AI When Ready</h3>
+          <p>Connect LM Studio, Strata, or Ollama (or an opt-in BYO API key) in one click using the built-in Setup Guide.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- One-Off Pricing & Windows Download -->
+    <section id="pricing" class="section container">
+      <div class="section-heading">
+        <p class="section-kicker">Pricing &amp; Download</p>
+        <h2>One-Off Pricing. <span class="gradient-text">Zero Subscriptions.</span></h2>
+        <p>Own your coaching tool outright. Local analysis is unlimited forever.</p>
+      </div>
+
+      <div class="glass-card compare-card spotlight-card">
+        <div class="table-wrap">
+          <table class="compare-table">
+            <caption class="visually-hidden">ClipCoach compared with cloud coaching subscriptions</caption>
+            <thead>
+              <tr>
+                <th scope="col">Feature</th>
+                <th scope="col" class="col-cc">ClipCoach</th>
+                <th scope="col">Cloud Subscriptions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Pricing</th>
+                <td class="col-cc"><span class="text-ok">✓</span> £0 core · £29 one-off</td>
+                <td class="muted">£10–£20 / month forever</td>
+              </tr>
+              <tr>
+                <th scope="row">Anti-Cheat Safety</th>
+                <td class="col-cc"><span class="text-ok">✓</span> Zero injection (WGC desktop capture)</td>
+                <td class="muted">Often injects game hooks / overlays</td>
+              </tr>
+              <tr>
+                <th scope="row">AI Honesty</th>
+                <td class="col-cc"><span class="text-ok">✓</span> Frame-anchored or marked <code>unknown</code></td>
+                <td class="muted">Confident guesses without proof</td>
+              </tr>
+              <tr>
+                <th scope="row">Works Offline</th>
+                <td class="col-cc"><span class="text-ok">✓</span> 100% offline heuristics + local GPU</td>
+                <td class="muted">Requires account &amp; cloud uploads</td>
+              </tr>
+              <tr>
+                <th scope="row">Privacy &amp; Keys</th>
+                <td class="col-cc"><span class="text-ok">✓</span> Zero telemetry · Windows DPAPI</td>
+                <td class="muted">Clips stored on third-party servers</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="pricing-grid">
+        <article class="glass-card price-card spotlight-card">
+          <div class="price-top">
+            <header class="card-head-row">
+              <h3>Free Core</h3>
+              <span class="badge badge-frame mono">Offline</span>
+            </header>
+            <p class="price">£0</p>
+            <ul class="check-list">
+              <li>Offline heuristics, self-coaching notes &amp; built-in clip editor</li>
+              <li>Local AI coaching (BYO LM Studio / Strata / Ollama)</li>
+              <li>Basic Valorant, CS2, LoL &amp; Dota 2 presets</li>
+              <li>No account, no credits, unlimited clips</li>
+            </ul>
+          </div>
+          <a class="btn-glass download-link" data-artifact="installer" href="#checksum-dialog">Download Free Core</a>
+        </article>
+
+        <article class="glass-card price-card spotlight-card">
+          <div class="price-top">
+            <header class="card-head-row">
+              <h3>Game Pack</h3>
+              <span class="badge badge-pink mono">Ed25519</span>
+            </header>
+            <p class="price">£9 <span>per game</span></p>
+            <ul class="check-list">
+              <li>Deep role &amp; HUD rubric pack for one game</li>
+              <li>Custom mistake taxonomy &amp; drills</li>
+              <li>Shareable JSON preset format</li>
+              <li><em>Does not include cloud API credits</em></li>
+            </ul>
+          </div>
+          <a class="btn-glass" href="#checksum-dialog" id="choose-pack-btn">Choose a Pack</a>
+        </article>
+
+        <article class="glass-card price-card price-featured glow-border spotlight-card">
+          <div class="price-top">
+            <header class="card-head-row">
+              <h3>Lifetime Pro</h3>
+              <span class="badge badge-backed">Best Value</span>
+            </header>
+            <p class="price">£29 <span>one-off</span></p>
+            <ul class="check-list">
+              <li>All launch games + future clip-only presets</li>
+              <li>Theater split viewer, telestrator, Ask Coach &amp; Strip Dead Time</li>
+              <li>Pro 9:16 highlights, montages, Discord cards &amp; <code>.clipcoach</code> bundles</li>
+              <li>Offline Ed25519 licence — zero phone-home</li>
+            </ul>
+          </div>
+          <a class="btn-primary download-link" data-artifact="installer" id="pro-cta-btn" href="#checksum-dialog">
+            <span>Get Lifetime Pro</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"></path>
+              <path d="m13 6 6 6-6 6"></path>
+            </svg>
+          </a>
+        </article>
+      </div>
+
+      <div class="glass-card verify-strip">
+        <div class="verify-meta">
+          <strong class="mono" data-installer-name>ClipCoach-Setup-3.0.0.exe</strong>
+          <span class="muted" id="release-status-note">Windows 10 (19041+) / Windows 11 (64-bit) · Bundled LGPL FFmpeg included.</span>
+        </div>
+        <div class="verify-actions">
+          <a href="#checksum-dialog" class="btn-glass btn-sm download-link" data-artifact="portable">Portable ZIP</a>
+          <button type="button" class="btn-glass btn-sm" id="open-checksum-btn">Verify SHA-256</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Accordion -->
+    <section id="faq" class="section container faq-section" aria-labelledby="faq-heading">
+      <div class="section-heading">
+        <p class="section-kicker">FAQ</p>
+        <h2 id="faq-heading">Common questions</h2>
+      </div>
+
+      <div class="faq-list">
+        <details class="glass-card faq-item">
+          <summary>Is ClipCoach safe to run with Vanguard and VAC?</summary>
+          <div class="faq-body">
+            <p>Yes. ClipCoach never injects DLLs into game processes, never hooks graphics APIs, and never reads game memory. Built-in instant replay uses Windows Graphics Capture (desktop compositor only), and the Capture Helper guides you to Display Capture in OBS, ShadowPlay, or AMD ReLive.</p>
+          </div>
+        </details>
+
+        <details class="glass-card faq-item">
+          <summary>Do I need a powerful GPU or an API key to use ClipCoach?</summary>
+          <div class="faq-body">
+            <p>No. ClipCoach works completely offline with OpenCV/NumPy heuristics and stereo audio DSP right out of the box. When you want full AI coaching, run a local vision model via LM Studio, Strata, or Ollama using the GPU Fit Estimator above — or opt in to your own BYO cloud key.</p>
+          </div>
+        </details>
+
+        <details class="glass-card faq-item">
+          <summary>Why does ClipCoach sometimes mark a claim as “unknown”?</summary>
+          <div class="faq-body">
+            <p>Because honesty beats hallucination. Every claim must carry timestamps and frame references, or explicitly declare <code>status: "unknown"</code> with a reason explaining what evidence is missing.</p>
+          </div>
+        </details>
+
+        <details class="glass-card faq-item">
+          <summary>Does ClipCoach upload my clips or collect telemetry?</summary>
+          <div class="faq-body">
+            <p>No. There are no user accounts, no hosted relay servers, and no background telemetry. Cloud uploads are strictly opt-in BYO API endpoints, and a disclosure modal shows the host, model, frame count, and estimated payload size before anything leaves your PC.</p>
+          </div>
+        </details>
+
+        <details class="glass-card faq-item">
+          <summary>How do offline Ed25519 licence keys work?</summary>
+          <div class="faq-body">
+            <p>ClipCoach verifies signed <code>CC1.…</code> licence keys locally against an embedded Ed25519 public key. Once activated, your Game Pack or Lifetime Pro tier works 100% offline with zero phone-home checks.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <!-- Lightbox Modal -->
+  <dialog id="lightbox-dialog" class="glass-dialog lightbox-dialog" closedby="any" aria-labelledby="lightbox-title">
+    <div class="dialog-header">
+      <div>
+        <h2 id="lightbox-title">Screenshot Preview</h2>
+        <p id="lightbox-caption" class="muted"></p>
+      </div>
+      <form method="dialog">
+        <button type="submit" class="btn-glass btn-sm">Close</button>
+      </form>
+    </div>
+    <div class="lightbox-body">
+      <img id="lightbox-img" src="assets/v3-ai-report.png" alt="Expanded ClipCoach screenshot" width="1280" height="800">
+    </div>
+  </dialog>
+
+  <!-- SHA-256 & System Requirements Modal -->
+  <dialog id="checksum-dialog" class="glass-dialog checksum-dialog" closedby="any" aria-labelledby="checksum-title">
+    <div class="dialog-header">
+      <div>
+        <h2 id="checksum-title">Verify Download &amp; Requirements</h2>
+        <p class="muted">Packaged Release <span data-site-version>v3.0.0</span> · <span data-site-minos>Windows 10 (19041+) / Windows 11 (64-bit)</span></p>
+      </div>
+      <form method="dialog">
+        <button type="submit" class="btn-glass btn-sm">Close</button>
+      </form>
+    </div>
+
+    <div class="checksum-notice" id="release-pending-notice" hidden>
+      <span class="badge badge-unknown">Setup Pending</span>
+      <p>Public download URLs aren’t connected yet. Upload your Windows build to GitHub Releases, then set <code>releaseBaseUrl</code> in <code>site-config.js</code> to turn every Download button into a direct link.</p>
+    </div>
+
+    <div class="checksum-block">
+      <div class="checksum-row-head">
+        <strong data-installer-name>ClipCoach-Setup-3.0.0.exe</strong>
+        <button type="button" class="btn-glass btn-xs copy-btn" data-copy-target="installer-cmd">Copy PowerShell check</button>
+      </div>
+      <pre class="code-box" role="region" aria-label="Installer PowerShell SHA-256 verification command" tabindex="0"><code id="installer-cmd">Get-FileHash .\ClipCoach-Setup-3.0.0.exe -Algorithm SHA256</code></pre>
+      <p class="hash-line mono">Expected: <span id="installer-sha">939b42ce6bc0553e730bcc95cfed9e7704571bf89c2b5396db44e165b7c95858</span></p>
+    </div>
+
+    <div class="checksum-block">
+      <div class="checksum-row-head">
+        <strong data-portable-name>ClipCoach-3.0.0-win64-portable.zip</strong>
+        <button type="button" class="btn-glass btn-xs copy-btn" data-copy-target="portable-cmd">Copy PowerShell check</button>
+      </div>
+      <pre class="code-box" role="region" aria-label="Portable ZIP PowerShell SHA-256 verification command" tabindex="0"><code id="portable-cmd">Get-FileHash .\ClipCoach-3.0.0-win64-portable.zip -Algorithm SHA256</code></pre>
+      <p class="hash-line mono">Expected: <span id="portable-sha">cbb820986a54f562f41fb4da41b7c582fe975ac256a5e1d985df416f0df65b2a</span></p>
+    </div>
+
+    <div class="requirements-list">
+      <h3>Recommended Specs</h3>
+      <ul>
+        <li><strong>OS:</strong> Windows 10 (64-bit, build 19041+) or Windows 11</li>
+        <li><strong>Offline Heuristics:</strong> Any modern CPU, 8 GB RAM</li>
+        <li><strong>Local Vision AI:</strong> 16–32 GB RAM; 6–12+ GB VRAM recommended (2B–27B models via LM Studio / Strata / Ollama)</li>
+        <li><strong>Included Media Tools:</strong> Bundled LGPL FFmpeg (<code>libopenh264</code> / <code>gblur</code>)</li>
+      </ul>
+    </div>
+
+    <div class="smartscreen-box">
+      <div class="checksum-row-head">
+        <span class="badge badge-unknown">Windows SmartScreen Note</span>
+        <span id="vt-links" class="vt-links" hidden></span>
+      </div>
+      <p>On early unsigned indie builds, Windows Defender SmartScreen may show an <em>“unrecognized app”</em> prompt. Verify the exact SHA-256 hash above matches our release before clicking <strong>More info → Run anyway</strong>. Need help? <a href="terms.html#support" class="inline-link">Contact support</a>.</p>
+    </div>
+  </dialog>
+
+  <!-- Game Pack Picker Modal -->
+  <dialog id="pack-dialog" class="glass-dialog checksum-dialog" closedby="any" aria-labelledby="pack-title">
+    <div class="dialog-header">
+      <div>
+        <h2 id="pack-title">Choose a Game Pack (£9 one-off)</h2>
+        <p class="muted">Offline Ed25519 key for one game’s deep role &amp; HUD rubric pack.</p>
+      </div>
+      <form method="dialog">
+        <button type="submit" class="btn-glass btn-sm">Close</button>
+      </form>
+    </div>
+
+    <div class="checksum-notice" id="pack-pending-notice" hidden>
+      <span class="badge badge-unknown">Setup Pending</span>
+      <p>Checkout links aren’t connected yet. Add your store URLs under <code>packCheckoutUrls</code> in <code>site-config.js</code> once your Lemon Squeezy or Gumroad products are live.</p>
+    </div>
+
+    <div class="pack-grid">
+      <a class="pack-option" data-pack="valorant" href="#pack-dialog">
+        <div class="card-head-row">
+          <strong>Valorant</strong>
+          <span class="mono text-ok">£9</span>
+        </div>
+        <span class="muted">8 HUD ROIs · smoke pushes, trade paths &amp; spike timers</span>
+        <span class="pack-cta">Select Valorant Pack →</span>
+      </a>
+
+      <a class="pack-option" data-pack="cs2" href="#pack-dialog">
+        <div class="card-head-row">
+          <strong>Counter-Strike 2</strong>
+          <span class="mono text-ok">£9</span>
+        </div>
+        <span class="muted">7 HUD ROIs · VAC-safe <code>.dem</code> adapter, peeks &amp; economy</span>
+        <span class="pack-cta">Select CS2 Pack →</span>
+      </a>
+
+      <a class="pack-option" data-pack="lol" href="#pack-dialog">
+        <div class="card-head-row">
+          <strong>League of Legends</strong>
+          <span class="mono text-ok">£9</span>
+        </div>
+        <span class="muted">4 HUD ROIs · vision gaps, wave states &amp; BYO Riot API</span>
+        <span class="pack-cta">Select LoL Pack →</span>
+      </a>
+
+      <a class="pack-option" data-pack="dota2" href="#pack-dialog">
+        <div class="card-head-row">
+          <strong>Dota 2</strong>
+          <span class="mono text-ok">£9</span>
+        </div>
+        <span class="muted">4 HUD ROIs · BKB timings, teamfights &amp; wave positioning</span>
+        <span class="pack-cta">Select Dota 2 Pack →</span>
+      </a>
+    </div>
+
+    <p class="pack-footer-note muted">Does not include cloud API credits. Want all 4 games + Theater split viewer, montages &amp; <code>.clipcoach</code> bundles? <strong>Lifetime Pro is £29 one-off</strong> (14-day refund policy).</p>
+  </dialog>
+
+  <!-- Changelog & Community Modal -->
+  <dialog id="changelog-dialog" class="glass-dialog checksum-dialog" closedby="any" aria-labelledby="changelog-title">
+    <div class="dialog-header">
+      <div>
+        <h2 id="changelog-title">Release Changelog</h2>
+        <p class="muted">Verified milestones from the ClipCoach Windows desktop app.</p>
+      </div>
+      <form method="dialog">
+        <button type="submit" class="btn-glass btn-sm">Close</button>
+      </form>
+    </div>
+
+    <div class="checksum-notice" id="discord-pending-notice" hidden>
+      <span class="badge badge-frame">Community</span>
+      <p>Discord invite coming soon. Paste your invite link into <code>discordUrl</code> inside <code>site-config.js</code> to activate the footer button.</p>
+    </div>
+
+    <div class="changelog-list">
+      <article class="changelog-entry">
+        <header class="changelog-head">
+          <span class="badge badge-backed mono">v3.0.0 · Latest</span>
+          <span class="muted mono">2026-12-25</span>
+        </header>
+        <ul class="check-list">
+          <li>Offline Self-Coaching Workbench (<code>+ Write Note</code>) with frame-anchored <code>USER NOTE</code> claims</li>
+          <li>Built-in Clip Editor (<code>[ In</code> / <code>] Out</code>, speed, aspect, captions &amp; one-click <code>Strip Dead Time</code>)</li>
+          <li>Resizable <code>Compact | Large | Theater</code> ultrawide viewer &amp; low-poly Liquid Glass <code>MeshBackdrop</code></li>
+          <li>Two-pass zoom-in, stereo audio DSP, FTS5 search, playlists, montages &amp; <code>.clipcoach</code> bundles</li>
+        </ul>
+      </article>
+
+      <article class="changelog-entry">
+        <header class="changelog-head">
+          <span class="badge badge-frame mono">v1.3.1</span>
+          <span class="muted mono">2026-12-24</span>
+        </header>
+        <ul class="check-list">
+          <li>Inline OpenCV clip player with synced overlays &amp; hoverable timeline markers</li>
+          <li>Hardware-aware onboarding Setup Guide &amp; Ed25519-signed opt-in auto-updater</li>
+          <li>Built-in zero-injection WGC instant replay (<code>Ctrl+Shift+F9</code>) &amp; tray icon</li>
+        </ul>
+      </article>
+
+      <article class="changelog-entry">
+        <header class="changelog-head">
+          <span class="badge badge-pink mono">v1.0.0</span>
+          <span class="muted mono">2026-12-23</span>
+        </header>
+        <ul class="check-list">
+          <li>Initial local-first release with OpenCV/NumPy heuristics &amp; local vision AI</li>
+          <li>Full Evidence Viewer, DPAPI key manager &amp; offline Ed25519 licence unlock</li>
+          <li>Inno Setup 6 Windows installer, portable ZIP &amp; LGPL FFmpeg compliance audit</li>
+        </ul>
+      </article>
+    </div>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="./" class="brand">
+          <img src="assets/logo.svg" alt="" width="24" height="24" class="brand-logo">
+          <span class="brand-name">ClipCoach</span>
+          <span class="version-pill mono">v3.0</span>
+        </a>
+        <p class="muted">Local-first, evidence-first gameplay coaching for Windows.</p>
+      </div>
+
+      <nav class="footer-links" aria-label="Footer">
+        <a href="#features">Features</a>
+        <a href="#gpu-fit">GPU Fit</a>
+        <a href="#evidence">Evidence-First</a>
+        <a href="#privacy">Anti-Cheat</a>
+        <a href="#gallery">Screenshots</a>
+        <a href="#setup">Setup</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="footer-controls">
+        <a id="discord-link" class="btn-glass btn-sm" href="#changelog-dialog">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028ZM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418Zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418Z"/>
+          </svg>
+          <span>Discord</span>
+        </a>
+        <button type="button" class="btn-glass btn-sm changelog-trigger">Changelog</button>
+        <button type="button" class="btn-glass btn-sm" id="motion-toggle">Pause motion</button>
+      </div>
+    </div>
+    <div class="container footer-legal">
+      <p>
+        <a href="privacy.html" class="inline-link">Privacy Policy</a> ·
+        <a href="terms.html" class="inline-link">Terms &amp; 14-Day Refund</a> ·
+        <a href="terms.html#support" id="support-link" class="inline-link">Support</a>
+      </p>
+      <p>ClipCoach is closed-source desktop software. Built with LGPL-3.0 FFmpeg (<code>libopenh264</code> / <code>gblur</code>), PySide6, OpenCV &amp; NumPy.</p>
+      <p>© <span id="copyright-year">2026</span> ClipCoach. Game titles belong to their respective owners.</p>
+    </div>
+  </footer>
+
+  <div id="live-status" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>

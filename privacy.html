@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <!-- Temporary friend-preview mode: remove at public launch -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>Privacy Policy | ClipCoach</title>
+  <meta name="description" content="ClipCoach is local-first with zero user accounts, zero tracking cookies, and zero background telemetry.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="styles.css?v=3.0.3">
+  <script src="site-config.js?v=3.0.3" defer></script>
+  <script src="mesh-bg.js?v=3.0.3" defer></script>
+  <script src="app.js?v=3.0.3" defer></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+
+  <div class="ambient-layer" aria-hidden="true">
+    <canvas id="mesh-canvas" class="mesh-canvas"></canvas>
+    <div class="orb orb-pink"></div>
+    <div class="orb orb-blue"></div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-group">
+        <a href="./" class="brand" aria-label="ClipCoach home">
+          <img src="assets/logo.svg" alt="" width="30" height="30" class="brand-logo">
+          <span class="brand-name">ClipCoach</span>
+          <span class="brand-accent-bar" aria-hidden="true"></span>
+        </a>
+        <span class="version-pill mono">v3.0</span>
+      </div>
+      <div class="header-actions">
+        <a href="./" class="btn-glass btn-sm">← Back to Home</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1" class="container legal-main">
+    <article class="glass-card legal-card glow-border">
+      <header class="legal-head">
+        <span class="badge badge-backed mono">LOCAL-FIRST · ZERO TELEMETRY</span>
+        <h1>Privacy Policy</h1>
+        <p class="muted">Last updated: 25 December 2026</p>
+      </header>
+
+      <div class="legal-prose">
+        <section>
+          <h2>1. Plain-English Summary</h2>
+          <p>ClipCoach is built to run strictly on your own Windows PC. We do not operate user accounts, we do not run analytics or tracking cookies on this website, and the desktop app sends <strong>zero background telemetry</strong>.</p>
+        </section>
+
+        <section>
+          <h2>2. Local Desktop Storage</h2>
+          <p>Gameplay clips, extracted frames, coaching reports, self-coaching notes, SQLite run history, playlists, and exported highlights remain exclusively on your local disk unless you choose to share an exported file or enable an optional external provider.</p>
+        </section>
+
+        <section>
+          <h2>3. Optional BYO Cloud AI Providers</h2>
+          <p>By default, ClipCoach uses offline heuristics or local endpoints (such as LM Studio, Strata, or Ollama). If you choose to configure a third-party cloud API (for example OpenAI, OpenRouter, Groq, or Together):</p>
+          <ul class="check-list">
+            <li>Uploads are strictly opt-in and gated by a per-run disclosure modal showing the destination host, model, frame count, and estimated payload size.</li>
+            <li>Requests go directly from your PC to your chosen provider — ClipCoach runs no hosted relay server.</li>
+            <li>API keys are stored encrypted via Windows DPAPI (never plaintext config) and redacted from logs, crash dumps, and exported reports.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>4. Payments &amp; Offline Licence Keys</h2>
+          <p>Purchases of Game Packs or Lifetime Pro are handled by our Merchant of Record (such as Lemon Squeezy). They collect billing and tax details under their own privacy policy; ClipCoach never sees or stores your payment card information. Your offline <code>CC1.…</code> Ed25519 licence key is verified locally with zero phone-home checks.</p>
+        </section>
+
+        <section>
+          <h2>5. Optional Signed Auto-Updates</h2>
+          <p>The auto-updater is <strong>off by default</strong>. When you manually check for updates or opt in, ClipCoach fetches a signed manifest over HTTPS only and verifies the download’s SHA-256 hash and Ed25519 signature before offering an install.</p>
+        </section>
+
+        <section>
+          <h2>6. Website Hosting</h2>
+          <p>This static website is hosted on GitHub Pages and sets no tracking cookies. Your browser’s <code>sessionStorage</code> is used only locally to remember your Pause/Resume motion preference for the current tab.</p>
+        </section>
+
+        <section>
+          <h2>7. Contact</h2>
+          <p>Questions about privacy? <span class="support-email-slot">Reply to your purchase receipt email or reach out via our Discord community once published.</span></p>
+        </section>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-legal">
+      <p><a href="./">Home</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms &amp; Refunds</a></p>
+      <p>© <span id="copyright-year">2026</span> ClipCoach.</p>
+    </div>
+  </footer>
+</body>
+</html>

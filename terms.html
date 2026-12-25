@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <!-- Temporary friend-preview mode: remove at public launch -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>Terms of Sale &amp; Refund Policy | ClipCoach</title>
+  <meta name="description" content="ClipCoach software licence terms, 14-day refund policy, anti-cheat notes, and offline key support.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="styles.css?v=3.0.3">
+  <script src="site-config.js?v=3.0.3" defer></script>
+  <script src="mesh-bg.js?v=3.0.3" defer></script>
+  <script src="app.js?v=3.0.3" defer></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+
+  <div class="ambient-layer" aria-hidden="true">
+    <canvas id="mesh-canvas" class="mesh-canvas"></canvas>
+    <div class="orb orb-pink"></div>
+    <div class="orb orb-blue"></div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-group">
+        <a href="./" class="brand" aria-label="ClipCoach home">
+          <img src="assets/logo.svg" alt="" width="30" height="30" class="brand-logo">
+          <span class="brand-name">ClipCoach</span>
+          <span class="brand-accent-bar" aria-hidden="true"></span>
+        </a>
+        <span class="version-pill mono">v3.0</span>
+      </div>
+      <div class="header-actions">
+        <a href="./" class="btn-glass btn-sm">← Back to Home</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1" class="container legal-main">
+    <article class="glass-card legal-card glow-border">
+      <header class="legal-head">
+        <span class="badge badge-frame mono">LICENCE · 14-DAY REFUND</span>
+        <h1>Terms of Sale &amp; Refund Policy</h1>
+        <p class="muted">Last updated: 25 December 2026</p>
+      </header>
+
+      <div class="legal-prose">
+        <section>
+          <h2>1. Software Licence</h2>
+          <p>ClipCoach is closed-source desktop software for Windows 10 (build 19041+) and Windows 11 (64-bit).</p>
+          <ul class="check-list">
+            <li><strong>Free Core (£0):</strong> Free for personal use with offline heuristics, self-coaching notes, built-in clip editor, and BYO local AI endpoints.</li>
+            <li><strong>Game Packs (£9 one-off per game):</strong> Grants a perpetual personal licence to unlock the selected game’s deep rubric pack offline via a signed <code>CC1.…</code> Ed25519 key.</li>
+            <li><strong>Lifetime Pro (£29 one-off):</strong> Grants a perpetual personal licence to all launch game packs, future clip-only presets, Theater split viewer, montages, and <code>.clipcoach</code> bundles.</li>
+          </ul>
+          <p>Please do not redistribute, resell, or publicly share your personal licence key.</p>
+        </section>
+
+        <section>
+          <h2>2. No Cloud API Credits Included</h2>
+          <p>Purchases unlock desktop software features and presets only. ClipCoach does <strong>not</strong> include hosted AI inference or third-party cloud API credits. Local analysis on your own GPU or CPU is unlimited forever.</p>
+        </section>
+
+        <section>
+          <h2>3. 14-Day Refund Policy</h2>
+          <p>If ClipCoach does not work as expected on your Windows PC, you may request a full refund within <strong>14 days of purchase</strong> through our Merchant of Record (reply directly to your order receipt email) or by contacting support below. Approved refunds are processed back to your original payment method.</p>
+        </section>
+
+        <section>
+          <h2>4. Anti-Cheat Safety &amp; Trademarks</h2>
+          <p>ClipCoach uses read-only desktop compositor capture (Windows Graphics Capture / Display Capture) and never injects into game processes or reads game memory. You remain responsible for complying with the terms of service of the games you record. Valorant, Counter-Strike 2, League of Legends, and Dota 2 are trademarks of their respective owners; ClipCoach is independent and not affiliated with or endorsed by Riot Games or Valve.</p>
+        </section>
+
+        <section>
+          <h2>5. Open-Source Components</h2>
+          <p>ClipCoach bundles LGPL-3.0 FFmpeg (<code>libopenh264</code> / <code>gblur</code>), Qt/PySide6, OpenCV, NumPy, and other open-source libraries. Full third-party license notices are accessible inside the desktop app under <strong>Settings → About → View Third-Party Licenses</strong>.</p>
+        </section>
+
+        <section id="support">
+          <h2>6. Support &amp; Lost Licence Key Recovery</h2>
+          <p>Need help installing, verifying a SHA-256 checksum, or recovering a lost <code>CC1.…</code> licence key? <span class="support-email-slot">Reply to your purchase receipt email or reach out via our Discord community once published.</span> Please keep your order receipt ID handy so we can re-issue your key quickly.</p>
+        </section>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-legal">
+      <p><a href="./">Home</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms &amp; Refunds</a></p>
+      <p>© <span id="copyright-year">2026</span> ClipCoach.</p>
+    </div>
+  </footer>
+</body>
+</html>
